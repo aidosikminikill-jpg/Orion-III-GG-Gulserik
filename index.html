@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квартира Orion III, 3D-прогулка</title>
+<meta name="description" content="3D-прогулка по квартире: комнаты, свет, мебель и разделы для мастеров с размерами">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2366793a'/%3E%3Cpath d='M6 16 16 7l10 9v9H6z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(lib/jost-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(lib/jost-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(lib/jost-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(lib/jost-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Jost;font-weight:600;font-display:swap;src:url(lib/jost-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Jost;font-weight:600;font-display:swap;src:url(lib/jost-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Jost;font-weight:700;font-display:swap;src:url(lib/jost-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Jost;font-weight:700;font-display:swap;src:url(lib/jost-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--ink:#f7f2e8;--mut:#bdb5a7;--pan:#211e1a;--pan2:#332f29;--acc:#66793a;--line:#443f37}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#171512;color:var(--ink);font:500 16px/1.4 Jost,"Century Gothic","Segoe UI",Arial,sans-serif;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;min-height:32px;padding:4px 11px;border-radius:16px;background:var(--pan);font-size:14px;line-height:1.2;white-space:nowrap;will-change:transform}
+#labels button:hover{background:var(--acc)}
+#head{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));pointer-events:none;background:#211e1ae6;border-radius:12px;padding:9px 15px 10px;max-width:calc(100vw - 190px)}
+#head h1{margin:0;font-size:clamp(20px,2.3vw,29px);line-height:1.05;font-weight:700}
+#head p{margin:3px 0 0;font-size:15px;color:#e4dccd}
+#map{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));width:190px;height:178px;background:#211e1ae6;border-radius:10px;cursor:pointer;touch-action:manipulation}
+#bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;background:var(--pan);border-radius:14px;padding:5px;max-width:calc(100vw - 16px)}
+#bar button{padding:0 16px;height:48px;border-radius:10px;white-space:nowrap}
+#bar button:hover{background:var(--pan2)}
+#bar button[aria-pressed=true]{background:var(--acc);color:#fff}
+.sheet{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 16px));max-height:min(62vh,600px);overflow:auto;background:var(--pan);border-radius:16px;padding:14px;overscroll-behavior:contain}
+.sheet h2{margin:2px 6px 10px;font-size:20px;font-weight:600}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:4px}
+.rooms button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:8px 12px;border-radius:10px;background:var(--pan2);line-height:1.2}
+.rooms button:hover{background:#443f37}
+.rooms small{color:var(--mut);font-size:14px;white-space:nowrap}
+.row{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.row button{flex:1 1 120px;background:var(--pan2);border-radius:10px;padding:0 12px}
+.row button[aria-pressed=true]{background:var(--ink);color:#1b1814}
+#lights div{display:grid;grid-template-columns:minmax(0,1fr) 108px 112px;gap:6px;align-items:center;padding:3px 0 3px 6px;border-top:1px solid var(--line)}
+#lights span{line-height:1.2}
+#lights button{border-radius:10px;background:var(--pan2);color:var(--mut);font-size:15px;padding:0 6px}
+#lights button[aria-checked=true]{background:#ffd9a0;color:#2a2013}
+#pick{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--pan);border-radius:14px;padding:6px 6px 6px 16px;max-width:calc(100vw - 16px)}
+#pick b{font-weight:600;margin-right:6px;line-height:1.15}
+#pick button{background:var(--pan2);border-radius:10px;padding:0 13px}
+#pick #ok{background:var(--acc)}
+#joy{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(92px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#211e1a99;border:2px solid #ffffff40;touch-action:none}
+#joy i{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#f7f2e8e6;pointer-events:none}
+#hint{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#211e1ae6;border-radius:12px;padding:9px 16px;font-size:15px;text-align:center;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;transition:opacity .4s}
+#fade{position:fixed;inset:0;background:#0f0d0b;opacity:0;pointer-events:none;transition:opacity .28s}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,6vw,80px) calc(clamp(34px,9vh,90px) + env(safe-area-inset-bottom));background:linear-gradient(#17151200 25%,#171512e6 78%);transition:opacity .5s;pointer-events:none}
+#intro.wait{background:#171512}
+#intro h1{margin:0;font-size:clamp(40px,8vw,92px);line-height:.98;font-weight:700;max-width:10em}
+#intro p{margin:14px 0 22px;font-size:clamp(17px,2vw,21px);max-width:34em;color:#e4dccd}
+#intro div{display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto}
+#intro button{height:56px;padding:0 28px;border-radius:12px;font-size:18px;font-weight:600;background:var(--pan2)}
+#intro #go{background:var(--acc)}
+#intro progress{width:min(420px,80vw);height:8px;accent-color:var(--acc);appearance:none;border:0;border-radius:4px;overflow:hidden;background:#3b362f}
+#intro progress::-webkit-progress-bar{background:#3b362f}#intro progress::-webkit-progress-value{background:#a9bd66}#intro progress::-moz-progress-bar{background:#a9bd66}
+#ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lay{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:var(--pan);border-radius:14px;padding:5px 5px 5px 16px;max-width:calc(100vw - 16px)}
+#lay b{font-weight:600;line-height:1.15;margin-right:8px}
+#lay button{background:var(--pan2);border-radius:10px;padding:0 13px;white-space:nowrap}
+#lay button[aria-pressed=true]{background:var(--ink);color:#1b1814}
+#lx,#sx,#info button{font-size:24px;line-height:1;width:44px;padding:0!important}
+#spec{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 16px));display:flex;flex-direction:column;background:var(--pan);border-radius:16px;overflow:hidden}
+#spec header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px 16px}#spec h2{margin:0;font-size:20px;font-weight:600}
+#spec .row{padding:0 12px;margin:0 0 6px}
+#sbody{overflow:auto;padding:0 12px 14px;overscroll-behavior:contain}
+#sbody h3{margin:14px 4px 6px;font-size:16px;font-weight:600}#sbody p,#sbody ol{margin:6px 4px;color:#e4dccd;font-size:15px}#sbody ol{padding-left:20px}
+.tw{overflow-x:auto}#sbody table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+#sbody th{text-align:left;font-weight:500;color:var(--mut);padding:5px 6px}#sbody td{padding:7px 6px;border-top:1px solid var(--line)}
+#sbody td i{display:block;width:18px;height:18px;border-radius:5px;border:1px solid #ffffff50}
+#sbody tr.on{cursor:pointer}#sbody tr.on:hover{background:var(--pan2)}#sbody tr:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#info{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(104px + env(safe-area-inset-top));width:290px;background:var(--pan);border-radius:14px;padding:12px 48px 12px 16px;line-height:1.3}
+#info b{font-weight:600}#info p{margin:4px 0 0;color:#e4dccd;font-size:15px}#info .m{color:var(--mut)}#info button{position:absolute;right:2px;top:2px}
+#inTour{width:100%;margin-top:8px;border-radius:10px;background:var(--pan2);display:none}
+body.lay #joy{bottom:calc(150px + env(safe-area-inset-bottom))}body.lay #hint{bottom:calc(146px + env(safe-area-inset-bottom))}
+@media(max-width:620px){#bTour{display:none}#inTour{display:block}#lay{width:calc(100vw - 16px);padding-left:12px}#lay b{flex:1;min-width:0;margin:0;font-size:14px;hyphens:auto}#lay button{padding:0 8px;font-size:14px}#spec{left:8px;right:8px;width:auto;top:auto;height:56vh}#info{left:8px;right:8px;width:auto;top:calc(138px + env(safe-area-inset-top))}#bar{width:calc(100vw - 16px)}#bar button{flex:1 1 auto;padding:0 6px;font-size:15px}#map{width:124px;height:116px}#head{max-width:calc(100vw - 166px)}#pick{flex-wrap:wrap;width:calc(100vw - 16px);padding:10px}#pick b{flex:1 0 100%;margin:0 6px 4px}#pick button{flex:1}#labels button{font-size:13px;padding:3px 9px;min-height:28px}#lights div{grid-template-columns:minmax(0,1fr) 92px 98px}#lights button{font-size:14px}}
+@media(max-height:460px){#joy{bottom:calc(76px + env(safe-area-inset-bottom));width:92px;height:92px}#joy i{left:22px;top:22px}.sheet{max-height:calc(100vh - 100px)}#head h1{font-size:22px}#map{width:140px;height:131px}}
+@media(prefers-reduced-motion:reduce){#fade,#intro,#hint{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D-модель квартиры"></canvas>
+<canvas id="ov"></canvas>
+<div id="labels"></div>
+<header id="head" hidden><h1 id="where">Квартира Orion III</h1><p id="sub"></p></header>
+<canvas id="map" hidden aria-label="План квартиры: нажмите, чтобы перейти"></canvas>
+<div id="joy" hidden><i></i></div>
+<div id="hint" hidden></div>
+<section class="sheet" id="sRooms" hidden><h2>Комнаты</h2><div class="rooms" id="rooms"></div><button id="inTour">Экскурсия по всем комнатам</button></section>
+<section class="sheet" id="sLay" hidden><h2>Разделы</h2><div class="rooms" id="trades"></div></section>
+<section class="sheet" id="sLight" hidden><h2>Свет</h2><div class="row"><button id="day" aria-pressed="false">День</button><button id="eve" aria-pressed="true">Вечер</button></div><div class="row"><button id="allOn">Включить всё</button><button id="allAcc">Только подсветка</button><button id="allOff">Выключить всё</button></div><div id="lights"></div></section>
+<div id="lay" hidden><b id="lname"></b><button id="ldim" aria-pressed="true">Размеры</button><button id="lspec">Спецификация</button><button id="lx" aria-label="Закрыть раздел">×</button></div>
+<aside id="spec" hidden><header><h2 id="sttl"></h2><button id="sx" aria-label="Закрыть">×</button></header><div class="row"><button id="sAll" aria-pressed="true">Вся квартира</button><button id="sOne" aria-pressed="false">Комната</button></div><div id="sbody"></div></aside>
+<div id="info" hidden></div>
+<div id="pick" hidden><b id="pn"></b><button id="rot">Повернуть</button><button id="back">Вернуть</button><button id="ok">Готово</button></div>
+<nav id="bar" hidden><button id="bTop" aria-pressed="true">Сверху</button><button id="bWalk" aria-pressed="false">Пройтись</button><button id="bRooms">Комнаты</button><button id="bLight">Свет</button><button id="bLay">Разделы</button><button id="bTour" aria-pressed="false">Экскурсия</button></nav>
+<div id="fade"></div>
+<div id="intro" class="wait"><h1>Квартира Orion III</h1><p id="msg">Загружаем комнаты, свет и отделку</p><progress id="pr" max="1" value="0" aria-label="Загрузка"></progress><div id="start" hidden><button id="go">Войти в квартиру</button><button id="tour0">Экскурсия</button><button id="top0">Посмотреть сверху</button></div></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
